@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>頭家校院陪跑課程｜月度回饋問卷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 頭家校院品牌色 */
+            --brand-burgundy: #5C1E2C;
+            --brand-burgundy-dark: #3D1420;
+            --brand-burgundy-light: #7A2D3E;
+            --brand-gold: #D4A853;
+            --brand-gold-light: #E8C77B;
+            --brand-gold-dark: #B8923F;
+            --brand-cream: #F5F0E8;
+            --brand-cream-dark: #E8DFD0;
+            
+            /* UI Colors */
+            --text-primary: #2D1F22;
+            --text-secondary: #5A4A4E;
+            --text-muted: #8A7A7E;
+            --text-on-dark: #F5F0E8;
+            --card-bg: #FFFFFF;
+            --card-border: rgba(92, 30, 44, 0.12);
+            --card-hover: rgba(92, 30, 44, 0.04);
+            --success-green: #2E7D4A;
+            --progress-bg: rgba(92, 30, 44, 0.08);
+            --body-bg: #FAF8F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--body-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--brand-burgundy) 0%, var(--brand-burgundy-dark) 100%);
+            padding: 2.5rem 1.5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A853' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--brand-gold), transparent);
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            background: var(--brand-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--brand-burgundy-dark);
+        }
+
+        .logo {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--brand-cream);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.3rem;
+        }
+
+        .logo-english {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--brand-gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .header-subtitle {
+            color: var(--brand-cream);
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+            box-shadow: 0 2px 10px rgba(92, 30, 44, 0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .progress-text {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-percent {
+            color: var(--brand-burgundy);
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--progress-bg);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand-burgundy), var(--brand-burgundy-light));
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* Intro Card */
+        .intro-card {
+            background: linear-gradient(135deg, var(--brand-burgundy) 0%, var(--brand-burgundy-dark) 100%);
+            border-radius: 20px;
+            padding: 2rem 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(92, 30, 44, 0.2);
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 168, 83, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .intro-card::after {
+            content: '💪';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.15;
+        }
+
+        .intro-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--brand-cream);
+            position: relative;
+        }
+
+        .intro-text {
+            color: var(--brand-cream);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .intro-text strong {
+            color: var(--brand-gold);
+            font-weight: 600;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--brand-burgundy);
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            background: var(--brand-burgundy);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--brand-cream);
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--brand-burgundy);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(92, 30, 44, 0.04);
+        }
+
+        .question-card:hover {
+            border-color: rgba(92, 30, 44, 0.25);
+            box-shadow: 0 4px 20px rgba(92, 30, 44, 0.08);
+        }
+
+        .question-card.answered {
+            border-color: var(--brand-burgundy);
+            border-left: 4px solid var(--brand-burgundy);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--brand-burgundy), var(--brand-burgundy-light));
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand-cream);
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            display: inline;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .question-header {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* Radio Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option-item {
+            position: relative;
+        }
+
+        .option-input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+            padding: 0.9rem 1.1rem;
+            background: var(--brand-cream);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .option-label:hover {
+            background: var(--brand-cream-dark);
+            color: var(--text-primary);
+        }
+
+        .option-input:checked + .option-label {
+            background: rgba(92, 30, 44, 0.08);
+            border-color: var(--brand-burgundy);
+            color: var(--brand-burgundy);
+            font-weight: 500;
+        }
+
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.25s ease;
+            margin-top: 1px;
+        }
+
+        .option-input:checked + .option-label .option-radio {
+            border-color: var(--brand-burgundy);
+            border-width: 2px;
+        }
+
+        .option-input:checked + .option-label .option-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: var(--brand-burgundy);
+            border-radius: 50%;
+            animation: radioCheck 0.2s ease;
+        }
+
+        @keyframes radioCheck {
+            from { transform: translate(-50%, -50%) scale(0); }
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* NPS Scale */
+        .nps-container {
+            padding: 0.5rem 0;
+        }
+
+        .nps-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nps-scale {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nps-item {
+            position: relative;
+        }
+
+        .nps-input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .nps-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--brand-cream);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.25s ease;
+        }
+
+        .nps-label:hover {
+            background: var(--brand-cream-dark);
+            border-color: var(--brand-burgundy-light);
+            color: var(--brand-burgundy);
+            transform: translateY(-2px);
+        }
+
+        .nps-input:checked + .nps-label {
+            background: var(--brand-burgundy);
+            border-color: var(--brand-burgundy);
+            color: var(--brand-cream);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(92, 30, 44, 0.3);
+        }
+
+        /* Color coding for NPS */
+        .nps-item:nth-child(-n+7) .nps-input:checked + .nps-label {
+            background: #C45C5C;
+            border-color: #C45C5C;
+        }
+        .nps-item:nth-child(8) .nps-input:checked + .nps-label,
+        .nps-item:nth-child(9) .nps-input:checked + .nps-label {
+            background: var(--brand-gold-dark);
+            border-color: var(--brand-gold-dark);
+            color: var(--text-primary);
+        }
+        .nps-item:nth-child(10) .nps-input:checked + .nps-label,
+        .nps-item:nth-child(11) .nps-input:checked + .nps-label {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        /* Textarea */
+        .textarea-wrapper {
+            position: relative;
+        }
+
+        .question-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem 1.25rem;
+            background: var(--brand-cream);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            resize: vertical;
+            transition: all 0.25s ease;
+        }
+
+        .question-textarea:focus {
+            outline: none;
+            border-color: var(--brand-burgundy);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(92, 30, 44, 0.08);
+        }
+
+        .question-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .char-count {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .optional-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--brand-cream);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+
+        .question-hint {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+            font-weight: 400;
+        }
+
+        /* Checkbox */
+        .checkbox-item {
+            margin-top: 1.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.1), rgba(212, 168, 83, 0.05));
+            border: 2px solid var(--brand-gold);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .checkbox-label:hover {
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.08));
+        }
+
+        .checkbox-input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .checkbox-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--brand-gold);
+            border-radius: 6px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.25s ease;
+            margin-top: 2px;
+            background: #fff;
+        }
+
+        .checkbox-input:checked + .checkbox-label .checkbox-box {
+            background: var(--brand-gold);
+            border-color: var(--brand-gold);
+        }
+
+        .checkbox-input:checked + .checkbox-label .checkbox-box::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--brand-burgundy-dark);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .checkbox-text {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Submit Section */
+        .submit-section {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.25rem 3.5rem;
+            background: linear-gradient(135deg, var(--brand-burgundy), var(--brand-burgundy-dark));
+            border: none;
+            border-radius: 14px;
+            color: var(--brand-cream);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(92, 30, 44, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(92, 30, 44, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .submit-btn .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .submit-btn.loading .loading-spinner {
+            display: block;
+        }
+
+        .submit-btn.loading svg {
+            display: none;
+        }
+
+        .submit-btn.loading span {
+            display: none;
+        }
+
+        .submit-btn.loading::after {
+            content: '送出中...';
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .submit-note {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Success State */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(61, 20, 32, 0.98);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .success-content {
+            text-align: center;
+            padding: 2rem;
+            animation: successPop 0.5s ease;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 110px;
+            height: 110px;
+            background: var(--brand-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3.5rem;
+            box-shadow: 0 0 60px rgba(212, 168, 83, 0.5);
+        }
+
+        .success-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--brand-cream);
+        }
+
+        .success-text {
+            color: var(--brand-cream);
+            font-size: 1rem;
+            line-height: 1.9;
+            max-width: 400px;
+            opacity: 0.9;
+        }
+
+        /* Error Toast */
+        .error-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #C45C5C;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .error-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--brand-burgundy-dark);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--brand-cream);
+            opacity: 0.7;
+        }
+
+        .footer-brand {
+            color: var(--brand-gold);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header {
+                padding: 2rem 1rem 2.5rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .main-content {
+                padding: 1.5rem 1rem 3rem;
+            }
+
+            .intro-card {
+                padding: 1.5rem;
+            }
+
+            .question-card {
+                padding: 1.25rem;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .question-number {
+                margin-right: 0;
+            }
+
+            .nps-label {
+                width: 40px;
+                height: 40px;
+                font-size: 0.85rem;
+            }
+
+            .nps-scale {
+                gap: 0.35rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 1.1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L75 25 L75 55 L50 70 L25 55 L25 25 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <text x="50" y="48" text-anchor="middle" font-size="24" font-weight="bold" font-family="serif">頭</text>
+                </svg>
+            </div>
+            <h1 class="logo">頭家校院</h1>
+            <p class="logo-english">Headhome University</p>
+            <p class="header-subtitle">陪跑課程｜月度回饋問卷</p>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="progress-text">問卷進度</span>
+            <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <form id="surveyForm">
+            <!-- Intro Card -->
+            <div class="intro-card">
+                <h2 class="intro-title">感謝你這個月的投入與信任！</h2>
+                <p class="intro-text">
+                    為了讓我們更好地支持你的成長，請花 <strong>2 分鐘</strong>給我們回饋。<br>
+                    你的每一個答案，都會幫助我們把陪跑做得更好 💪
+                </p>
+            </div>
+
+            <!-- Section 1: 教練支持與體驗 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">01</div>
+                    <h2 class="section-title">教練支持與體驗</h2>
+                </div>
+
+                <!-- Q1 -->
+                <div class="question-card" data-question="q1">
+                    <div class="question-header">
+                        <span class="question-number">1</span>
+                        <span class="question-text">這個月，教練對你的行動進度追蹤頻率如何？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q1" id="q1_1" value="每週都有追蹤，很有節奏感" class="option-input">
+                            <label for="q1_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>每週都有追蹤，很有節奏感</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q1" id="q1_2" value="大部分時間有追蹤" class="option-input">
+                            <label for="q1_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>大部分時間有追蹤</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q1" id="q1_3" value="偶爾有追蹤" class="option-input">
+                            <label for="q1_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>偶爾有追蹤</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q1" id="q1_4" value="希望能有更頻繁的追蹤" class="option-input">
+                            <label for="q1_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>希望能有更頻繁的追蹤</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-card" data-question="q2">
+                    <div class="question-header">
+                        <span class="question-number">2</span>
+                        <span class="question-text">當你遇到卡關或執行困難時，教練的協助方式是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q2" id="q2_1" value="主動幫我拆解問題、調整方向" class="option-input">
+                            <label for="q2_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>主動幫我拆解問題、調整方向</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q2" id="q2_2" value="有提醒並給予建議" class="option-input">
+                            <label for="q2_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有提醒並給予建議</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q2" id="q2_3" value="有關心，但解法有限" class="option-input">
+                            <label for="q2_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有關心，但解法有限</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q2" id="q2_4" value="希望能有更多實際協助" class="option-input">
+                            <label for="q2_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>希望能有更多實際協助</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-card" data-question="q3">
+                    <div class="question-header">
+                        <span class="question-number">3</span>
+                        <span class="question-text">你覺得教練對你的狀況與卡點的理解程度是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q3" id="q3_1" value="非常理解，說到我心坎裡" class="option-input">
+                            <label for="q3_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>非常理解，說到我心坎裡</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q3" id="q3_2" value="大致理解我的情況" class="option-input">
+                            <label for="q3_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>大致理解我的情況</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q3" id="q3_3" value="理解一部分" class="option-input">
+                            <label for="q3_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>理解一部分</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q3" id="q3_4" value="希望教練能更深入了解我" class="option-input">
+                            <label for="q3_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>希望教練能更深入了解我</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-card" data-question="q4">
+                    <div class="question-header">
+                        <span class="question-number">4</span>
+                        <span class="question-text">教練給你的建議，對你實際的幫助程度是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q4" id="q4_1" value="非常有幫助，可以直接應用" class="option-input">
+                            <label for="q4_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>非常有幫助，可以直接應用</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q4" id="q4_2" value="有幫助，需要稍微消化" class="option-input">
+                            <label for="q4_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有幫助，需要稍微消化</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q4" id="q4_3" value="有些幫助" class="option-input">
+                            <label for="q4_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有些幫助</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q4" id="q4_4" value="希望建議能更貼近我的情況" class="option-input">
+                            <label for="q4_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>希望建議能更貼近我的情況</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: 自我覺察與進展 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">02</div>
+                    <h2 class="section-title">自我覺察與進展</h2>
+                </div>
+
+                <!-- Q5 -->
+                <div class="question-card" data-question="q5">
+                    <div class="question-header">
+                        <span class="question-number">5</span>
+                        <span class="question-text">這個月，你對自己「最重要的 1-3 個行動目標」清晰程度是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q5" id="q5_1" value="非常清楚，每天都知道該做什麼" class="option-input">
+                            <label for="q5_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>非常清楚，每天都知道該做什麼</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q5" id="q5_2" value="大致清楚，偶爾會迷失" class="option-input">
+                            <label for="q5_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>大致清楚，偶爾會迷失</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q5" id="q5_3" value="有方向感，但不夠具體" class="option-input">
+                            <label for="q5_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有方向感，但不夠具體</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q5" id="q5_4" value="還在摸索中" class="option-input">
+                            <label for="q5_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>還在摸索中</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="question-card" data-question="q6">
+                    <div class="question-header">
+                        <span class="question-number">6</span>
+                        <span class="question-text">這個月，你實際完成「原本設定的任務」的比例大約是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q6" id="q6_1" value="80–100%（大部分都完成了）" class="option-input">
+                            <label for="q6_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>80–100%（大部分都完成了）</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q6" id="q6_2" value="50–79%（完成一半以上）" class="option-input">
+                            <label for="q6_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>50–79%（完成一半以上）</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q6" id="q6_3" value="20–49%（完成一部分）" class="option-input">
+                            <label for="q6_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>20–49%（完成一部分）</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q6" id="q6_4" value="低於 20%（還在努力中）" class="option-input">
+                            <label for="q6_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>低於 20%（還在努力中）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="question-card" data-question="q7">
+                    <div class="question-header">
+                        <span class="question-number">7</span>
+                        <span class="question-text">相較於上個月，你在「成果或進度」上的變化是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q7" id="q7_1" value="明顯前進，有具體突破" class="option-input">
+                            <label for="q7_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>明顯前進，有具體突破</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q7" id="q7_2" value="有前進，穩步推進中" class="option-input">
+                            <label for="q7_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有前進，穩步推進中</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q7" id="q7_3" value="持平，維持現狀" class="option-input">
+                            <label for="q7_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>持平，維持現狀</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q7" id="q7_4" value="遇到挑戰，正在調整中" class="option-input">
+                            <label for="q7_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>遇到挑戰，正在調整中</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: 整體滿意度與推薦 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">03</div>
+                    <h2 class="section-title">整體滿意度與推薦</h2>
+                </div>
+
+                <!-- Q8 -->
+                <div class="question-card" data-question="q8">
+                    <div class="question-header">
+                        <span class="question-number">8</span>
+                        <span class="question-text">整體來說，你對這個月的陪跑體驗感受是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q8" id="q8_1" value="非常滿意" class="option-input">
+                            <label for="q8_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>非常滿意</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q8" id="q8_2" value="滿意" class="option-input">
+                            <label for="q8_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>滿意</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q8" id="q8_3" value="還可以" class="option-input">
+                            <label for="q8_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>還可以</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q8" id="q8_4" value="有改善空間" class="option-input">
+                            <label for="q8_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有改善空間</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="question-card" data-question="q9">
+                    <div class="question-header">
+                        <span class="question-number">9</span>
+                        <span class="question-text">如果繼續目前的陪跑模式，你的參與意願是？</span>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">
+                            <input type="radio" name="q9" id="q9_1" value="非常期待繼續" class="option-input">
+                            <label for="q9_1" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>非常期待繼續</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q9" id="q9_2" value="願意繼續" class="option-input">
+                            <label for="q9_2" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>願意繼續</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q9" id="q9_3" value="想再觀察看看" class="option-input">
+                            <label for="q9_3" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>想再觀察看看</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="q9" id="q9_4" value="有些猶豫" class="option-input">
+                            <label for="q9_4" class="option-label">
+                                <span class="option-radio"></span>
+                                <span>有些猶豫</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q10 NPS -->
+                <div class="question-card" data-question="q10">
+                    <div class="question-header">
+                        <span class="question-number">10</span>
+                        <span class="question-text">如果身邊有正在經營事業的朋友，你有多大可能會推薦他來參加「頭家校院陪跑」？</span>
+                    </div>
+                    <div class="nps-container">
+                        <div class="nps-labels">
+                            <span>完全不會</span>
+                            <span>一定會推薦</span>
+                        </div>
+                        <div class="nps-scale">
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_0" value="0" class="nps-input">
+                                <label for="nps_0" class="nps-label">0</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_1" value="1" class="nps-input">
+                                <label for="nps_1" class="nps-label">1</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_2" value="2" class="nps-input">
+                                <label for="nps_2" class="nps-label">2</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_3" value="3" class="nps-input">
+                                <label for="nps_3" class="nps-label">3</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_4" value="4" class="nps-input">
+                                <label for="nps_4" class="nps-label">4</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_5" value="5" class="nps-input">
+                                <label for="nps_5" class="nps-label">5</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_6" value="6" class="nps-input">
+                                <label for="nps_6" class="nps-label">6</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_7" value="7" class="nps-input">
+                                <label for="nps_7" class="nps-label">7</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_8" value="8" class="nps-input">
+                                <label for="nps_8" class="nps-label">8</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_9" value="9" class="nps-input">
+                                <label for="nps_9" class="nps-label">9</label>
+                            </div>
+                            <div class="nps-item">
+                                <input type="radio" name="q10" id="nps_10" value="10" class="nps-input">
+                                <label for="nps_10" class="nps-label">10</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: 你的聲音（開放題） -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">04</div>
+                    <h2 class="section-title">你的聲音（開放題）</h2>
+                </div>
+
+                <!-- Q11 -->
+                <div class="question-card" data-question="q11">
+                    <div class="question-header">
+                        <span class="question-number">11</span>
+                        <div>
+                            <span class="question-text">這個月讓你印象最深刻的「一個改變或收穫」是什麼？</span>
+                            <p class="question-hint">（可以是心態、行動、成果、任何層面）</p>
+                        </div>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea name="q11" class="question-textarea" placeholder="請分享你這個月印象最深刻的改變或收穫..." maxlength="500" oninput="updateCharCount(this)"></textarea>
+                        <span class="char-count">0 / 500</span>
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="question-card" data-question="q12">
+                    <div class="question-header">
+                        <span class="question-number">12</span>
+                        <span class="question-text">如果要用一句話形容這個月的陪跑體驗，你會怎麼說？</span>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea name="q12" class="question-textarea" placeholder="用一句話形容你的陪跑體驗..." maxlength="200" style="min-height: 80px;" oninput="updateCharCount(this)"></textarea>
+                        <span class="char-count">0 / 200</span>
+                    </div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="question-card" data-question="q13">
+                    <div class="question-header">
+                        <span class="question-number">13</span>
+                        <div>
+                            <span class="question-text">有沒有什麼是你希望我們下個月可以調整或加強的？</span>
+                            <span class="optional-tag">選填</span>
+                        </div>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea name="q13" class="question-textarea" placeholder="你的建議對我們很重要..." maxlength="500" oninput="updateCharCount(this)"></textarea>
+                        <span class="char-count">0 / 500</span>
+                    </div>
+                </div>
+
+                <!-- Closing Invitation -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-text" style="color: var(--brand-burgundy); font-weight: 700;">謝謝你的回饋！如果你願意，我們想邀請你：</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="video_consent" id="video_consent" value="是" class="checkbox-input">
+                        <label for="video_consent" class="checkbox-label">
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-text">我願意錄製一段 30 秒的心得分享（我們會另外聯繫你）</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>送出回饋</span>
+                    <div class="loading-spinner"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+                <p class="submit-note">你的回饋將會匿名處理，幫助我們持續優化陪跑體驗</p>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">© 2025 <span class="footer-brand">頭家校院 HEADHOME UNIVERSITY</span>. All rights reserved.</p>
+    </footer>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">🎉</div>
+            <h2 class="success-title">感謝你的回饋！</h2>
+            <p class="success-text">
+                你的每一個答案都會幫助我們做得更好。<br>
+                期待下個月繼續陪你成長！
+            </p>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="errorToast">送出失敗，請稍後再試</div>
+
+    <script>
+        // =============================================
+        // 🔧 設定區：請將下方網址替換成你的 Google Apps Script 網址
+        // =============================================
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKDbXKMkvqE4bpFJL3V0BUpCwRgcHtve0Sniz1kO-hKKd0hkbdF6AAmKaMyTAPQpgD9Q/exec';
+        // =============================================
+
+        // Character count for textareas
+        function updateCharCount(textarea) {
+            const charCount = textarea.parentElement.querySelector('.char-count');
+            const maxLength = textarea.getAttribute('maxlength');
+            charCount.textContent = `${textarea.value.length} / ${maxLength}`;
+        }
+
+        // Progress tracking
+        const form = document.getElementById('surveyForm');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+
+        function updateProgress() {
+            let answered = 0;
+            
+            // Count radio questions answered (q1-q10)
+            for (let i = 1; i <= 10; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                    answered++;
+                }
+            }
+            
+            // Count textareas with content (q11-q12 required)
+            const textarea11 = document.querySelector('textarea[name="q11"]');
+            const textarea12 = document.querySelector('textarea[name="q12"]');
+            
+            if (textarea11 && textarea11.value.trim()) answered++;
+            if (textarea12 && textarea12.value.trim()) answered++;
+            
+            const percentage = Math.round((answered / 12) * 100);
+            progressFill.style.width = `${percentage}%`;
+            progressPercent.textContent = `${percentage}%`;
+
+            // Update card states
+            document.querySelectorAll('.question-card[data-question]').forEach(card => {
+                const questionName = card.dataset.question;
+                const isRadio = document.querySelector(`input[name="${questionName}"]`);
+                const isTextarea = document.querySelector(`textarea[name="${questionName}"]`);
+                
+                if (isRadio && document.querySelector(`input[name="${questionName}"]:checked`)) {
+                    card.classList.add('answered');
+                } else if (isTextarea && isTextarea.value.trim()) {
+                    card.classList.add('answered');
+                } else {
+                    card.classList.remove('answered');
+                }
+            });
+        }
+
+        // Add event listeners for progress tracking
+        document.querySelectorAll('input[type="radio"]').forEach(input => {
+            input.addEventListener('change', updateProgress);
+        });
+
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', updateProgress);
+        });
+
+        // Show error toast
+        function showError(message) {
+            const toast = document.getElementById('errorToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            let isValid = true;
+            const requiredRadios = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+            
+            requiredRadios.forEach(name => {
+                if (!document.querySelector(`input[name="${name}"]:checked`)) {
+                    isValid = false;
+                }
+            });
+            
+            const textarea11 = document.querySelector('textarea[name="q11"]');
+            const textarea12 = document.querySelector('textarea[name="q12"]');
+            
+            if (!textarea11.value.trim() || !textarea12.value.trim()) {
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showError('請完成所有必填題目後再送出 🙏');
+                return;
+            }
+
+            // Check if SCRIPT_URL is configured
+            if (SCRIPT_URL === '在這裡貼上你的 Google Apps Script 網址') {
+                showError('請先設定 Google Apps Script 網址');
+                console.error('請在 HTML 檔案中找到 SCRIPT_URL 變數，並替換成你的 Google Apps Script 網址');
+                return;
+            }
+            
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // If checkbox not checked, set to '否'
+            if (!data.video_consent) {
+                data.video_consent = '否';
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            try {
+                // Send to Google Apps Script
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Required for Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                // Since we use no-cors, we can't read the response
+                // We assume success if no error is thrown
+                console.log('Survey submitted:', data);
+                
+                // Show success overlay
+                const successOverlay = document.getElementById('successOverlay');
+                successOverlay.classList.add('show');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                showError('送出失敗，請檢查網路連線後再試');
+                
+                // Reset button state
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
